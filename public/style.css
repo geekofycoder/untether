@@ -1,0 +1,46 @@
+/* A tool window beside a call: quiet greys, one colour. Amber means one thing only: your clicks reach the phone. */
+:root { color-scheme: dark; --bg: #17191b; --raise: #24272a; --raise-2: #303438; --ink: #eceeef; --ink-2: #a9afb4; --live: #f2b13c; --bad: #ff9d8f; --ease: cubic-bezier(.23, 1, .32, 1); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 14px/1.5 system-ui, "Segoe UI", sans-serif; display: flex; flex-direction: column; }
+#setup { width: min(100%, 400px); margin: 0 auto; padding: 28px 20px 20px; }
+h1 { font-size: 22px; line-height: 1.2; margin: 0; font-weight: 650; }
+h2 { font-size: 15px; margin: 0; font-weight: 600; }
+p { margin: 6px 0 0; color: var(--ink-2); }
+p b { color: var(--ink); font-weight: 600; }
+.lead { margin-bottom: 26px; }
+section, form { margin-bottom: 24px; }
+code { display: block; margin-top: 4px; padding: 8px 10px; border-radius: 6px; background: var(--raise); color: var(--ink); font-size: 12.5px; overflow-wrap: anywhere; }
+label { display: block; margin-top: 12px; color: var(--ink-2); font-size: 13px; }
+input { display: block; width: 100%; height: 40px; margin-top: 4px; padding: 0 12px; border: 1px solid #60676d; border-radius: 8px; background: #101213; color: var(--ink); font: 15px ui-monospace, Consolas, monospace; }
+input::placeholder { color: #878e94; }
+button { height: 34px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--raise); color: var(--ink); font: inherit; font-weight: 550; cursor: pointer; transition: transform 140ms var(--ease), background-color 140ms; }
+button:active { transform: scale(.97); }
+button:disabled { opacity: .45; cursor: default; transform: none; }
+.main { width: 100%; height: 40px; margin-top: 14px; background: var(--ink); color: #17191b; }
+#hotspot { margin-top: 8px; width: 100%; }
+#found button { display: flex; justify-content: space-between; align-items: center; width: 100%; height: 44px; margin-top: 8px; }
+#found span { color: var(--ink-2); font: 13px ui-monospace, Consolas, monospace; }
+summary { cursor: pointer; font-weight: 600; font-size: 15px; padding: 6px 0; }
+#pairForm { margin: 4px 0 0; }
+#mark { margin-top: 26px; font-size: 13px; }
+#bookmark { display: inline-block; padding: 1px 9px; border-radius: 6px; background: var(--raise-2); color: var(--ink); text-decoration: none; cursor: grab; font-weight: 600; }
+:focus-visible { outline: 2px solid #9cc4ff; outline-offset: 2px; }
+
+#live { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; }
+#name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+#control[aria-pressed="true"] { background: var(--live); color: #221600; }
+#stage { position: relative; flex: 1; min-height: 0; margin: 0 12px; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: hidden; }
+#screen { max-width: 100%; max-height: 100%; border-radius: 10px; touch-action: none; outline: 0; }
+#screen.off { visibility: hidden; }
+[data-control="on"] #screen { outline: 2px solid var(--live); outline-offset: -2px; cursor: pointer; }
+#wait { position: absolute; margin: 0; padding: 0 20px; text-align: center; }
+#touch { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 2px solid #fff; background: rgba(255, 255, 255, .25); pointer-events: none; }
+#keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 10px 12px 12px; }
+#keys button { flex: 1 1 auto; padding: 0 9px; font-size: 13px; }
+#say { margin: 0; padding: 10px 14px; background: var(--raise); color: var(--ink); order: -1; }
+#say.bad { color: var(--bad); }
+@media (hover: hover) and (pointer: fine) { button:not(:disabled):not(.main):not([aria-pressed="true"]):hover { background: var(--raise-2); } }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } button:active { transform: none; } }

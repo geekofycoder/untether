@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Untether: control your Android phone from your laptop</title>
+<meta name="description" content="See and control your Android phone from your laptop over Wi-Fi or the phone's hotspot. No cable, and no app on the phone.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='2' width='16' height='28' rx='4' fill='%23f2b13c'/%3E%3Crect x='11' y='6' width='10' height='17' rx='1' fill='%2317191b'/%3E%3C/svg%3E">
+<style>
+:root { color-scheme: dark; --bg: #17191b; --raise: #24272a; --ink: #eceeef; --ink-2: #b1b7bb; --live: #f2b13c; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, "Segoe UI", sans-serif; }
+main { width: min(100% - 40px, 640px); margin: 0 auto; padding: 72px 0 96px; }
+h1 { margin: 0; font-size: clamp(34px, 7vw, 48px); line-height: 1.1; letter-spacing: -.02em; font-weight: 680; text-wrap: balance; }
+h2 { margin: 56px 0 0; font-size: 22px; line-height: 1.3; font-weight: 640; }
+p, li { color: var(--ink-2); }
+p { margin: 10px 0 0; }
+b { color: var(--ink); font-weight: 600; }
+.lead { font-size: 19px; margin-top: 18px; }
+ol, ul { margin: 10px 0 0; padding-left: 22px; }
+li { margin-top: 6px; }
+a { color: var(--ink); }
+.bookmark { display: inline-block; margin-top: 16px; padding: 11px 20px; border-radius: 8px; background: var(--live); color: #221600; font-weight: 650; text-decoration: none; cursor: grab; }
+.command { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 8px 8px 8px 14px; border-radius: 8px; background: var(--raise); }
+code { font: 14px ui-monospace, Consolas, monospace; color: var(--ink); overflow-wrap: anywhere; }
+.command code { flex: 1; min-width: 0; }
+button { flex: none; height: 36px; padding: 0 14px; border: 0; border-radius: 6px; background: #3a3f44; color: var(--ink); font: 600 14px system-ui, sans-serif; cursor: pointer; }
+button:active, .bookmark:active { transform: scale(.98); }
+:focus-visible { outline: 2px solid #9cc4ff; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Control your Android phone from your laptop</h1>
+  <p class="lead">Untether shows your phone’s screen in a small window. Click, swipe and type on it, over Wi-Fi or the phone’s own hotspot. No cable, and no app on the phone.</p>
+
+  <h2>1. Start the helper on your laptop</h2>
+  <p>A web page cannot reach a phone by itself, so a small helper runs on your laptop. Paste this in a terminal and leave it open:</p>
+  <div class="command"><code id="cmd">npx https://geekofycoder.github.io/untether/untether-0.1.0.tgz</code><button id="copy">Copy</button></div>
+  <p>It needs <a href="https://nodejs.org/">Node.js</a> 22 or newer, and Google’s adb:</p>
+  <ul>
+    <li>Mac: <code>brew install --cask android-platform-tools</code></li>
+    <li>Windows: <code>winget install Google.PlatformTools</code></li>
+  </ul>
+
+  <h2>2. Drag the bookmark</h2>
+  <p>Drag this button to your bookmarks bar in Chrome or Edge. It opens Untether from any page while the helper is running.</p>
+  <a class="bookmark" href="javascript:void window.open('http://127.0.0.1:4190/','untether','popup,width=420,height=860')">Untether</a>
+  <p>If the window says the site can’t be reached, the helper is not running.</p>
+
+  <h2>3. Connect the phone</h2>
+  <ol>
+    <li>Join the same Wi-Fi with both, or join the phone’s hotspot from the laptop.</li>
+    <li>On the phone, open <b>Settings, About phone</b> and tap <b>Build number</b> 7 times.</li>
+    <li>Open <b>Developer options, Wireless debugging</b> and turn it on.</li>
+    <li>The first time, tap <b>Pair device with pairing code</b> and type the address and code in Untether.</li>
+    <li>When the screen appears, press <b>Control</b>.</li>
+  </ol>
+  <p>To show the phone in a call, share the Untether window.</p>
+
+  <h2>What keeps it safe</h2>
+  <ul>
+    <li>You approve each laptop on the phone, with a code.</li>
+    <li>Control starts off, and turns itself off after 5 minutes without use.</li>
+    <li>Untether can tap, swipe, type and press the phone’s buttons. The page cannot run commands or read files.</li>
+    <li>The screen goes straight from the phone to your laptop. It does not pass through this site.</li>
+  </ul>
+  <p>A paired laptop has wide access to the phone, so pair only one you trust, and turn Wireless debugging off when you finish.</p>
+
+  <h2>Good to know</h2>
+  <ul>
+    <li>Works with Android 11 or newer. Not with iPhone.</li>
+    <li>Some office and guest Wi-Fi keeps devices apart. Some phones turn Wireless debugging off without Wi-Fi.</li>
+    <li>Banking and other protected apps may show a black screen. There is no sound.</li>
+    <li>Tried on a Mac. Not tried on Windows yet.</li>
+  </ul>
+  <p><a href="https://github.com/geekofycoder/untether">Source code</a></p>
+</main>
+<script>
+document.getElementById('copy').onclick = async (e) => {
+  await navigator.clipboard.writeText(document.getElementById('cmd').textContent);
+  e.target.textContent = 'Copied';
+  setTimeout(() => (e.target.textContent = 'Copy'), 1600);
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "name": "untether",
+  "version": "0.1.0",
+  "private": true,
+  "description": "See and control your Android phone from your laptop over Wi-Fi. No cable, no app on the phone.",
+  "type": "module",
+  "bin": {
+    "untether": "server.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test/check.mjs",
+    "test:browser": "node test/browser.mjs",
+    "test:wifi": "node test/wifi.mjs",
+    "build": "npm pack --silent --pack-destination docs"
+  },
+  "dependencies": {
+    "ws": "8.23.2"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  },
+  "files": [
+    "server.mjs",
+    "lib",
+    "public"
+  ],
+  "bundleDependencies": [
+    "ws"
+  ],
+  "homepage": "https://geekofycoder.github.io/untether/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/geekofycoder/untether.git"
+  }
+}

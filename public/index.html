@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Untether</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-phase="loading">
+<main id="setup">
+  <h1>Untether</h1>
+  <p class="lead">See and control your Android phone over Wi-Fi.</p>
+
+  <section id="noadb" hidden>
+    <h2>One tool is missing</h2>
+    <p>Untether needs Google’s <b>adb</b> on this laptop. Install it, then restart Untether.</p>
+    <p>Mac: <code>brew install --cask android-platform-tools</code></p>
+    <p>Windows: <code>winget install Google.PlatformTools</code></p>
+  </section>
+
+  <div id="connect">
+    <section id="near" hidden>
+      <h2>On this Wi-Fi</h2>
+      <div id="found"></div>
+    </section>
+
+    <form id="connectForm">
+      <h2>Connect a paired phone</h2>
+      <p>On the phone, open <b>Developer options</b>, then <b>Wireless debugging</b>. Use the address on that screen.</p>
+      <label>Address <input id="addr" placeholder="192.168.1.25:37123" autocomplete="off" spellcheck="false"></label>
+      <button type="button" id="hotspot" hidden>Laptop is on the phone’s hotspot</button>
+      <button class="main">Connect</button>
+    </form>
+
+    <details id="pairBox">
+      <summary>First time? Pair the phone</summary>
+      <form id="pairForm">
+        <p>Tap <b>Pair device with pairing code</b> on the phone. Keep that screen open and copy both numbers.</p>
+        <label>Address <input id="pairAddr" placeholder="192.168.1.25:41234" autocomplete="off" spellcheck="false"></label>
+        <label>Code <input id="code" inputmode="numeric" maxlength="6" placeholder="6 digits" autocomplete="off"></label>
+        <button class="main">Pair and connect</button>
+      </form>
+    </details>
+  </div>
+
+  <p id="mark">Drag <a id="bookmark" draggable="true">Untether</a> to your bookmarks bar to open this window from any page.</p>
+</main>
+
+<main id="live" hidden>
+  <header>
+    <span id="name"></span>
+    <button id="control" aria-pressed="false">Control</button>
+    <button id="stop">Stop</button>
+  </header>
+  <div id="stage">
+    <canvas id="screen" tabindex="0" aria-label="Phone screen"></canvas>
+    <p id="wait">Waiting for the picture. Unlock the phone.</p>
+    <i id="touch" hidden></i>
+  </div>
+  <nav id="keys" aria-label="Phone buttons">
+    <button data-key="back">Back</button>
+    <button data-key="home">Home</button>
+    <button data-key="recents">Recent</button>
+    <button data-key="voldown" aria-label="Volume down">Vol −</button>
+    <button data-key="volup" aria-label="Volume up">Vol +</button>
+    <button data-key="wake">Wake</button>
+  </nav>
+</main>
+<p id="say" role="status" aria-live="polite" hidden></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>
