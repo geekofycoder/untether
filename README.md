@@ -17,8 +17,12 @@ Untether is a small website that runs only on your own laptop. A bookmark opens 
 
 ## Start
 
+The [site](https://geekofycoder.github.io/untether/) has the steps for Mac, Windows and Linux. On a Mac or Linux, with Node.js and adb installed:
+
 ```
-npx https://geekofycoder.github.io/untether/untether-0.1.0.tgz
+mkdir -p ~/untether
+curl -L https://geekofycoder.github.io/untether/untether-0.1.0.tgz | tar xz -C ~/untether --strip-components 1
+node ~/untether/server.mjs
 ```
 
 (From a copy of this repository: `npm install`, then `npm start`.)

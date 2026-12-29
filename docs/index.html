@@ -21,9 +21,14 @@ ol, ul { margin: 10px 0 0; padding-left: 22px; }
 li { margin-top: 6px; }
 a { color: var(--ink); }
 .bookmark { display: inline-block; margin-top: 16px; padding: 11px 20px; border-radius: 8px; background: var(--live); color: #221600; font-weight: 650; text-decoration: none; cursor: grab; }
-.command { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 8px 8px 8px 14px; border-radius: 8px; background: var(--raise); }
+.command { display: flex; align-items: flex-start; gap: 10px; margin-top: 10px; padding: 8px 8px 8px 14px; border-radius: 8px; background: var(--raise); }
 code { font: 14px ui-monospace, Consolas, monospace; color: var(--ink); overflow-wrap: anywhere; }
-.command code { flex: 1; min-width: 0; }
+.command pre { flex: 1; min-width: 0; margin: 6px 0; white-space: pre-wrap; }
+h3 { margin: 26px 0 0; font-size: 17px; font-weight: 640; }
+.tabs { display: flex; gap: 6px; margin-top: 16px; }
+.tabs button { flex: 1; height: 42px; background: var(--raise); }
+.tabs button[aria-selected="true"] { background: var(--ink); color: #17191b; }
+[hidden] { display: none; }
 button { flex: none; height: 36px; padding: 0 14px; border: 0; border-radius: 6px; background: #3a3f44; color: var(--ink); font: 600 14px system-ui, sans-serif; cursor: pointer; }
 button:active, .bookmark:active { transform: scale(.98); }
 :focus-visible { outline: 2px solid #9cc4ff; outline-offset: 3px; }
@@ -34,14 +39,54 @@ button:active, .bookmark:active { transform: scale(.98); }
   <h1>Control your Android phone from your laptop</h1>
   <p class="lead">Untether shows your phone’s screen in a small window. Click, swipe and type on it, over Wi-Fi or the phone’s own hotspot. No cable, and no app on the phone.</p>
 
-  <h2>1. Start the helper on your laptop</h2>
-  <p>A web page cannot reach a phone by itself, so a small helper runs on your laptop. Paste this in a terminal and leave it open:</p>
-  <div class="command"><code id="cmd">npx https://geekofycoder.github.io/untether/untether-0.1.0.tgz</code><button id="copy">Copy</button></div>
-  <p>It needs <a href="https://nodejs.org/">Node.js</a> 22 or newer, and Google’s adb:</p>
-  <ul>
-    <li>Mac: <code>brew install --cask android-platform-tools</code></li>
-    <li>Windows: <code>winget install Google.PlatformTools</code></li>
-  </ul>
+  <h2>1. Set up your laptop</h2>
+  <p>A web page cannot reach a phone by itself, so a small helper runs on your laptop. Pick your computer:</p>
+  <div class="tabs" role="tablist" aria-label="Your computer">
+    <button role="tab" id="tab-mac" aria-controls="mac">Mac</button>
+    <button role="tab" id="tab-windows" aria-controls="windows">Windows</button>
+    <button role="tab" id="tab-linux" aria-controls="linux">Linux</button>
+  </div>
+  <section class="os" id="mac" role="tabpanel" aria-labelledby="tab-mac">
+    <h3>Once: get the two tools it needs</h3>
+    <p>Open <b>Terminal</b> and paste this. It uses <a href="https://brew.sh/">Homebrew</a>. Without Homebrew, install <a href="https://nodejs.org/en/download">Node.js</a> and unpack <a href="https://developer.android.com/tools/releases/platform-tools">Google’s platform-tools</a> into the untether folder.</p>
+    <div class="command"><pre><code>brew install node
+brew install --cask android-platform-tools</code></pre><button class="copy" aria-label="Copy: get the tools">Copy</button></div>
+    <h3>Once: get Untether</h3>
+    <p>Paste this in the same window. It makes a folder called <b>untether</b> in your home folder.</p>
+    <div class="command"><pre><code>mkdir -p ~/untether
+curl -L https://geekofycoder.github.io/untether/untether-0.1.0.tgz | tar xz -C ~/untether --strip-components 1</code></pre><button class="copy" aria-label="Copy: get Untether">Copy</button></div>
+    <h3>Every time: start it</h3>
+    <div class="command"><pre><code>node ~/untether/server.mjs</code></pre><button class="copy" aria-label="Copy: start Untether">Copy</button></div>
+    <p>Leave that window open. Press Ctrl+C in it to stop.</p>
+  </section>
+  <section class="os" id="windows" role="tabpanel" aria-labelledby="tab-windows">
+    <h3>Once: get the two tools it needs</h3>
+    <p>Open <b>PowerShell</b> and paste this. If winget is not allowed, install <a href="https://nodejs.org/en/download">Node.js</a> and unpack <a href="https://developer.android.com/tools/releases/platform-tools">Google’s platform-tools</a> into the untether folder.</p>
+    <div class="command"><pre><code>winget install OpenJS.NodeJS.LTS
+winget install Google.PlatformTools</code></pre><button class="copy" aria-label="Copy: get the tools">Copy</button></div>
+    <h3>Once: get Untether</h3>
+    <p>Close PowerShell, open it again, and paste this. It makes a folder called <b>untether</b> in your user folder.</p>
+    <div class="command"><pre><code>cd ~
+mkdir -Force untether
+curl.exe -L -o untether.tgz https://geekofycoder.github.io/untether/untether-0.1.0.tgz
+tar -xzf untether.tgz -C untether --strip-components 1</code></pre><button class="copy" aria-label="Copy: get Untether">Copy</button></div>
+    <h3>Every time: start it</h3>
+    <div class="command"><pre><code>node $HOME\untether\server.mjs</code></pre><button class="copy" aria-label="Copy: start Untether">Copy</button></div>
+    <p>Leave that window open. Press Ctrl+C in it to stop.</p>
+  </section>
+  <section class="os" id="linux" role="tabpanel" aria-labelledby="tab-linux">
+    <h3>Once: get the two tools it needs</h3>
+    <p>Open a terminal and paste this (Ubuntu or Debian with snap). On other systems, install <a href="https://nodejs.org/en/download">Node.js</a> 22 or newer, curl and adb your usual way.</p>
+    <div class="command"><pre><code>sudo apt install adb curl
+sudo snap install node --classic</code></pre><button class="copy" aria-label="Copy: get the tools">Copy</button></div>
+    <h3>Once: get Untether</h3>
+    <p>Paste this in the same window. It makes a folder called <b>untether</b> in your home folder.</p>
+    <div class="command"><pre><code>mkdir -p ~/untether
+curl -L https://geekofycoder.github.io/untether/untether-0.1.0.tgz | tar xz -C ~/untether --strip-components 1</code></pre><button class="copy" aria-label="Copy: get Untether">Copy</button></div>
+    <h3>Every time: start it</h3>
+    <div class="command"><pre><code>node ~/untether/server.mjs</code></pre><button class="copy" aria-label="Copy: start Untether">Copy</button></div>
+    <p>Leave that window open. Press Ctrl+C in it to stop.</p>
+  </section>
 
   <h2>2. Drag the bookmark</h2>
   <p>Drag this button to your bookmarks bar in Chrome or Edge. It opens Untether from any page while the helper is running.</p>
@@ -72,15 +117,33 @@ button:active, .bookmark:active { transform: scale(.98); }
     <li>Works with Android 11 or newer. Not with iPhone.</li>
     <li>Some office and guest Wi-Fi keeps devices apart. Some phones turn Wireless debugging off without Wi-Fi.</li>
     <li>Banking and other protected apps may show a black screen. There is no sound.</li>
-    <li>Tried on a Mac. Not tried on Windows yet.</li>
+    <li>Tried on a Mac. Not tried on Windows or Linux yet.</li>
   </ul>
   <p><a href="https://github.com/geekofycoder/untether">Source code</a></p>
 </main>
 <script>
-document.getElementById('copy').onclick = async (e) => {
-  await navigator.clipboard.writeText(document.getElementById('cmd').textContent);
-  e.target.textContent = 'Copied';
-  setTimeout(() => (e.target.textContent = 'Copy'), 1600);
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function pick(tab, focus) {
+  for (const t of tabs) {
+    const on = t === tab;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  }
+  if (focus) tab.focus();
+}
+tabs.forEach((t, i) => {
+  t.onclick = () => pick(t);
+  t.onkeydown = (e) => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (d) pick(tabs[(i + d + tabs.length) % tabs.length], true);
+  };
+});
+pick(tabs[/Win/.test(navigator.userAgent) ? 1 : /Linux|X11/.test(navigator.userAgent) ? 2 : 0]);
+for (const b of document.querySelectorAll('.copy')) b.onclick = async () => {
+  await navigator.clipboard.writeText(b.previousElementSibling.textContent);
+  b.textContent = 'Copied';
+  setTimeout(() => (b.textContent = 'Copy'), 1600);
 };
 </script>
 </body>
