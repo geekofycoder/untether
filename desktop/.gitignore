@@ -1,0 +1,5 @@
+target/
+dist/
+tools/
+CLAUDE.md
+.DS_Store

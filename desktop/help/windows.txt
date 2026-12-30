@@ -1,0 +1,30 @@
+UNTETHER FOR WINDOWS 10 OR 11 (64-bit)
+
+See and control an Android phone (Android 11 or newer) from this computer over Wi-Fi.
+
+START
+  Unpack the whole zip first, then double-click Untether.exe.
+
+THE PHONE, ONCE
+  1. Settings > About phone: tap Build number 7 times.
+  2. Settings > Developer options > Wireless debugging: turn it on.
+  3. Tap "Pair device with pairing code" and keep that screen open.
+  4. In Untether open "First time? Pair the phone" and type the address and the code.
+     If it then asks for the port, use the one on the main Wireless debugging screen.
+  Phone and computer must be on the same network, or the computer on the phone's hotspot.
+
+NEXT TIME
+  Turn on Wireless debugging and press Connect.
+
+TRY
+  Record, open Settings on the phone, tap Display, Stop recording, Save. Then Play, and Guide.
+  While recording, use the Back, Home and Enter buttons in the Untether window.
+
+GOOD TO KNOW
+  Routines, their pictures and typed text are kept in the "Untether" folder in your home folder. Passwords are never kept.
+  Pairing gives this computer wide access to the phone. When you finish testing, turn Wireless debugging off, or
+  remove the computer under Wireless debugging > Paired devices.
+  Nothing is installed. To remove Untether, delete this folder and the Untether folder in your user folder.
+
+IF SOMETHING FAILS
+  Please send what the window says.

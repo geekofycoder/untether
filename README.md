@@ -1,5 +1,7 @@
 # Untether
 
+**New: the [desktop app](https://github.com/geekofycoder/untether/releases/latest)** for Linux, Windows and Mac. Nothing else to install. Its code is in `desktop/`. The rest of this page is about the first, web version.
+
 See and control your Android phone from your laptop, over Wi-Fi. No cable, and no app on the phone.
 
 Untether is a small website that runs only on your own laptop. A bookmark opens it in a phone-shaped window from any page.
